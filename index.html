@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Money hacks</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --error-color: #ef4444;
+            --success-color: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Password Screen Styling */
+        .gatekeeper-container {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .gatekeeper-container h1 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            /* Keeps the password text blurred while typing */
+            filter: blur(4px);
+        }
+
+        .password-input:focus {
+            border-color: var(--accent-color);
+            filter: blur(3px); 
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 6px;
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            display: none;
+        }
+
+        /* Main Content Dashboard (Hidden by default) */
+        .dashboard {
+            display: none;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: #334155;
+            color: var(--text-main);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #475569;
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            color: white;
+        }
+
+        pre {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #1e293b;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gatekeeper-container" id="lockScreen">
+        <h1>Make Money hacks</h1>
+        <div class="input-group">
+            <input type="password" id="passwordField" class="password-input" placeholder="Enter Password">
+        </div>
+        <button class="btn" onclick="checkPassword()">Unlock Access</button>
+        <div class="error-msg" id="errorMsg">Incorrect Password. Try again.</div>
+    </div>
+
+    <div class="dashboard" id="mainContent">
+        <h1>Make Money hacks</h1>
+        
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">Section 1: Maximum Cash Generator</span>
+                <button class="copy-btn" onclick="copyCode('codeSnippet1', this)">Copy Code</button>
+            </div>
+            <pre><code id="codeSnippet1">chrome.storage.sync.get('game_data', (result) => {
+    if (result.game_data) {
+        result.game_data.balance = 999999999999999999;
+        chrome.storage.sync.set({ 'game_data': result.game_data }, () => {
+            console.log('Cash set to maximum!');
+            location.reload();
+        });
+    }
+});</code></pre>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">Section 2: Prestige Points Maxer</span>
+                <button class="copy-btn" onclick="copyCode('codeSnippet2', this)">Copy Code</button>
+            </div>
+            <pre><code id="codeSnippet2">chrome.storage.sync.get('game_data', (result) => {
+    if (result.game_data) {
+        result.game_data.prestige_points = 9999999;
+        chrome.storage.sync.set({ 'game_data': result.game_data }, () => {
+            console.log('Prestige points maxed out!');
+            location.reload();
+        });
+    }
+});</code></pre>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">Section 3: Infinite Items & Levels</span>
+                <button class="copy-btn" onclick="copyCode('codeSnippet3', this)">Copy Code</button>
+            </div>
+            <pre><code id="codeSnippet3">chrome.storage.sync.get('game_data', (result) => {
+    if (result.game_data && result.game_data.items) {
+        let items = result.game_data.items;
+        for (let key in items) {
+            if (typeof items[key] === 'number') {
+                items[key] = 999;
+            } else if (typeof items[key] === 'object' && items[key] !== null) {
+                if ('count' in items[key]) items[key].count = 999;
+                if ('level' in items[key]) items[key].level = 999;
+                if ('amount' in items[key]) items[key].amount = 999;
+            }
+        }
+        chrome.storage.sync.set({ 'game_data': result.game_data }, () => {
+            console.log('All store items set to level 999!');
+            location.reload();
+        });
+    }
+});</code></pre>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">Section 4: Bonus Clicks Multiplier</span>
+                <button class="copy-btn" onclick="copyCode('codeSnippet4', this)">Copy Code</button>
+            </div>
+            <pre><code id="codeSnippet4">chrome.storage.sync.get('game_data', (result) => {
+    if (result.game_data) {
+        result.game_data.bonus_clicks = 99999;
+        chrome.storage.sync.set({ 'game_data': result.game_data }, () => {
+            console.log('Click power multiplied!');
+            location.reload();
+        });
+    }
+});</code></pre>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">Section 5: Wipe Save Data</span>
+                <button class="copy-btn" onclick="copyCode('codeSnippet5', this)">Copy Code</button>
+            </div>
+            <pre><code id="codeSnippet5">chrome.storage.sync.remove('game_data', () => {
+    console.log('Save data completely erased. Starting fresh!');
+    location.reload();
+});</code></pre>
+        </div>
+
+    </div>
+
+    <script>
+        // Password validation logic
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordField').value;
+            const targetPassword = "Gawynt1234";
+            const errorMsg = document.getElementById('errorMsg');
+            const lockScreen = document.getElementById('lockScreen');
+            const mainContent = document.getElementById('mainContent');
+
+            if (passwordInput === targetPassword) {
+                lockScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('passwordField').value = '';
+            }
+        }
+
+        // Allow entering password by pressing the "Enter" key
+        document.getElementById('passwordField').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Copy to clipboard function
+        function copyCode(elementId, button) {
+            const codeText = document.getElementById(elementId).innerText;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "Copied!";
+                button.classList.add('copied');
+                
+                // Reset button appearance after 2 seconds
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
